@@ -1,0 +1,6 @@
+{
+  "name": "Car Parking 2D",
+  "description": "2D arkádová parkovací hra se šesti levely, realistickým řízením, ruční brzdou a vlastním soundtrackem.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

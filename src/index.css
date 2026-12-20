@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0d1015;
+    color: #f2f2f7;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    touch-action: manipulation;
+  }
+}
+
+/* Welcome Screen animations */
+@keyframes welcome-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcome-road-scroll {
+  from {
+    transform: translate(0, -50%);
+  }
+  to {
+    transform: translate(-56px, -50%);
+  }
+}
+
+@keyframes welcome-car-drive {
+  0% {
+    transform: translate(-72px, -50%);
+  }
+  42% {
+    transform: translate(270px, -50%);
+  }
+  58% {
+    transform: translate(318px, -50%);
+  }
+  80% {
+    transform: translate(318px, -50%);
+  }
+  100% {
+    transform: translate(520px, -50%);
+  }
+}
+
+@keyframes welcome-bay-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.welcome-rise {
+  animation: welcome-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.welcome-road {
+  animation: welcome-road-scroll 0.8s linear infinite;
+}
+
+.welcome-car {
+  animation: welcome-car-drive 4.8s cubic-bezier(0.32, 0.08, 0.24, 1) infinite;
+}
+
+.welcome-pulse {
+  animation: welcome-bay-pulse 1.9s ease-in-out infinite;
+}
+
+/* Seasonal Christmas decorations */
+@keyframes xmas-snow-fall {
+  0% {
+    transform: translate3d(0, -16px, 0);
+  }
+  50% {
+    transform: translate3d(var(--xmas-drift, 18px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--xmas-drift, 18px) * -0.4), 104vh, 0);
+  }
+}
+
+@keyframes xmas-bulb-twinkle {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.xmas-flake {
+  animation-name: xmas-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.xmas-bulb {
+  animation: xmas-bulb-twinkle 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-rise,
+  .welcome-road,
+  .welcome-car,
+  .welcome-pulse,
+  .xmas-flake,
+  .xmas-bulb {
+    animation: none !important;
+  }
+}
+
